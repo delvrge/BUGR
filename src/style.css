@@ -81,3 +81,25 @@ button:disabled { opacity: .45; cursor: default; }
 .primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
 .copy { margin-top: .5rem; }
 .note { margin: 1rem 0 0; font-size: .8rem; color: var(--muted); text-align: center; }
+
+.field { position: relative; margin-bottom: 1rem; }
+.field textarea { margin-bottom: 0; }
+/* The open list joins the box as one outlined panel, with no gap or focus ring between them. */
+.field:has(#suggestions:not([hidden])) textarea { border-color: var(--accent); border-radius: .75rem .75rem 0 0; box-shadow: none; }
+#suggestions {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: .35rem;
+  list-style: none;
+  background: #252d42;
+  border: 1px solid var(--accent);
+  border-top-color: #3d4766;
+  border-radius: 0 0 .75rem .75rem;
+  box-shadow: 0 1rem 2.5rem #000c;
+}
+#suggestions button { width: 100%; text-align: left; font-weight: 500; border-color: transparent; }
+#suggestions button.active, #suggestions button:hover { background: #3a4670; border-color: transparent; }

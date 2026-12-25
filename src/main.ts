@@ -1,5 +1,6 @@
 import '@fontsource-variable/inter';
 import { parseReport, renderReport, reportText } from './report';
+import { sentenceStart, suggest } from './suggestions';
 import { AiConnect, answeringState, type ChatMessage, type ConnectionState } from '@tensorpass/aiconnect';
 
 const SYSTEM = `You help a visitor write a bug report. Reply in the visitor's language.
@@ -24,6 +25,8 @@ const errorLine = element('error');
 const form = element<HTMLFormElement>('ask');
 const input = element<HTMLTextAreaElement>('input');
 const send = element<HTMLButtonElement>('send');
+const suggestions = element<HTMLUListElement>('suggestions');
+let highlighted = -1;
 let busy = false;
 
 function button(label: string, onClick: () => unknown): HTMLButtonElement {
@@ -133,10 +136,60 @@ form.addEventListener('submit', async (event) => {
   }
 });
 
-// Enter sends, Shift+Enter starts a new line. Enter that only confirms an IME word is left alone.
+function hideSuggestions() {
+  suggestions.hidden = true;
+  suggestions.replaceChildren();
+  highlighted = -1;
+}
+
+// Replaces only the sentence being typed, so earlier sentences stay.
+function pick(phrase: string) {
+  input.value = input.value.slice(0, sentenceStart(input.value)) + phrase;
+  hideSuggestions();
+  input.focus();
+}
+
+function highlight(index: number) {
+  const items = suggestions.querySelectorAll('button');
+  highlighted = (index + items.length) % items.length;
+  items.forEach((item, i) => item.classList.toggle('active', i === highlighted));
+}
+
+input.addEventListener('input', () => {
+  hideSuggestions();
+  for (const phrase of suggest(input.value)) {
+    const item = button(phrase, () => pick(phrase));
+    // Keeps the focus in the box, so the list does not close before the tap lands.
+    item.addEventListener('pointerdown', (event) => event.preventDefault());
+    suggestions.appendChild(document.createElement('li')).append(item);
+  }
+  suggestions.hidden = !suggestions.childElementCount;
+});
+input.addEventListener('blur', (event) => {
+  if (!suggestions.contains(event.relatedTarget as Node | null)) hideSuggestions();
+});
+
+// Arrows choose a suggestion, Escape closes the list. Enter takes the chosen one, or else sends.
+// Shift+Enter starts a new line. Enter that only confirms an IME word is left alone.
 input.addEventListener('keydown', (event) => {
-  if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+  if (event.isComposing) return;
+  if (!suggestions.hidden) {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      highlight(event.key === 'ArrowDown' ? highlighted + 1 : Math.max(highlighted, 0) - 1);
+      return;
+    }
+    if (event.key === 'Escape') return hideSuggestions();
+    const chosen = suggestions.querySelector<HTMLButtonElement>('.active');
+    if (event.key === 'Enter' && !event.shiftKey && chosen) {
+      event.preventDefault();
+      chosen.click();
+      return;
+    }
+  }
+  if (event.key !== 'Enter' || event.shiftKey) return;
   event.preventDefault();
+  hideSuggestions();
   if (!send.disabled) form.requestSubmit();
 });
 

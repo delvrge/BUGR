@@ -19,7 +19,10 @@
     <p id="error" role="alert" hidden></p>
     <form id="ask">
       <label for="input">Your bug</label>
-      <textarea id="input" rows="4" required placeholder="The save button does nothing on the settings page… (Enter to send, Shift+Enter for a new line)"></textarea>
+      <div class="field">
+        <textarea id="input" rows="4" required placeholder="The save button does nothing on the settings page… (Enter to send, Shift+Enter for a new line)"></textarea>
+        <ul id="suggestions" aria-label="Common bugs" hidden></ul>
+      </div>
       <button id="send" class="primary" disabled>Write report</button>
     </form>
     <p class="note">Do not include passwords or private data. Your text goes to an AI provider, and free answers may be used for training.</p>
