@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bug Report Helper</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main>
+    <h1>Bug Report Helper</h1>
+    <p>Describe what went wrong. The chat turns it into a report with a title, steps to reproduce, expected result and actual result.</p>
+    <div id="connection">
+      <p id="status" role="status">Checking for an AI account…</p>
+      <div id="actions"></div>
+    </div>
+    <div id="log" aria-live="polite"></div>
+    <form id="ask">
+      <label for="input">Your bug</label>
+      <textarea id="input" rows="4" required placeholder="The save button does nothing on the settings page…"></textarea>
+      <button id="send" disabled>Send</button>
+    </form>
+    <p class="note">Do not include passwords or private data. Your text goes to an AI provider, and free answers may be used for training.</p>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

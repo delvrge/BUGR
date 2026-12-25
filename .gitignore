@@ -1,0 +1,14 @@
+node_modules
+dist
+.next
+.env*
+!.env.example
+.vercel
+.claude
+venv
+__pycache__
+.DS_Store
+._*
+graphify-out/
+*.tsbuildinfo
+*.log

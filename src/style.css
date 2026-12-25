@@ -1,0 +1,8 @@
+:root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; padding: .5rem; margin-bottom: .5rem; }
+button { font: inherit; padding: .4rem 1rem; margin: 0 .5rem .5rem 0; cursor: pointer; }
+button:disabled { cursor: default; }
+.message { white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid #8886; border-radius: .5rem; padding: .75rem; margin: .75rem 0; }
+.user { background: #8882; }
+.note { font-size: .85rem; opacity: .75; }
